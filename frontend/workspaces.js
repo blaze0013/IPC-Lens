@@ -210,7 +210,7 @@ function renderChart() {
     svg =
       '<svg viewBox="0 0 400 156" preserveAspectRatio="none" role="img" aria-label="Sampled ' +
       esc(k) +
-      ' over time"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#60cbd8" stop-opacity=".28"/><stop offset="1" stop-color="#60cbd8" stop-opacity="0"/></linearGradient></defs><path d="M0 32h400 M0 85h400 M0 137h400" stroke="#26323c" stroke-dasharray="3 4"/>' +
+      ' over time"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#2563eb" stop-opacity=".14"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs><path d="M0 32h400 M0 85h400 M0 137h400" stroke="#e5e7eb" stroke-dasharray="3 4"/>' +
       (last
         ? '<path d="' +
           line +
@@ -218,11 +218,11 @@ function renderChart() {
           last[0] +
           ' 152 L8 152 Z" fill="url(#fill)"/><path d="' +
           line +
-          '" fill="none" stroke="#65cbd6" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="' +
+          '" fill="none" stroke="#2563eb" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="' +
           last[0] +
           '" cy="' +
           last[1] +
-          '" r="3.5" fill="#65cbd6"/>'
+          '" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>'
         : "") +
       "</svg>";
   el("trend").innerHTML =

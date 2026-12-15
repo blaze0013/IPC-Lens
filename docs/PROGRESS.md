@@ -41,3 +41,11 @@ The real controller started, triggered and reset the native workload. Workers 68
 ## Pre-push check
 
 The test suite passed 36/36 with one existing Starlette deprecation warning. Git listed 94 candidate files, excluded the local .env, virtual environment and build outputs, and the text scan found no matches for the credential patterns checked. At review time main had no commits, the index was empty and no remote was configured.
+
+## Minimalist UI redesign (`ui/minimalist-redesign`)
+
+Redesigned the frontend on branch `ui/minimalist-redesign` (`frontend/index.html`, `frontend/styles.css`, `frontend/graph.js`, `frontend/workspaces.js`, `frontend/app.js`) without modifying backend code or API contracts. Replaced the dark multi-hue layout with a restrained light neutral palette (`#f7f8fa` canvas, `#ffffff` surfaces, `#111827` primary ink, single `#2563eb` cobalt accent, semantic status tags only), refined typography and spacing, light-mode Cytoscape styling, and a cobalt SVG trend chart.
+
+Headless Microsoft Edge verification using a local Node HTTP harness serving `frontend/` with snapshot payloads modeled after `tests/fixtures/demo-scheduled/deadlock/` passed across all seven workspaces (`overview`, `topology`, `deadlocks`, `processes`, `threads`, `events`, `settings`) with zero runtime exceptions and zero horizontal overflow at `1920x1080`, `1440x900`, `1366x768`, and `390x844`.
+
+Dependencies from `requirements.txt` were installed into `.venv` (Python 3.14.6). `scripts/test.cmd` passed **36/36** tests (with the existing Starlette HTTPX deprecation warning). The FastAPI server (`scripts.serve`) was started on `http://127.0.0.1:8000` and verified serving `/`, `/api/health`, and `/api/snapshot` (no live QNX QEMU guest run was executed in this session).

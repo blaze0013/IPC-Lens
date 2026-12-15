@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1016" />
+    <meta name="theme-color" content="#f7f8fa" />
     <title>IPC-Lens · System Overview</title>
     <link rel="stylesheet" href="/static/styles.css" />
     <script defer src="/static/vendor/cytoscape.min.js"></script>
@@ -102,11 +102,8 @@
             </p>
           </div>
           <div class="overviewStatus">
-            <i data-icon="shield"></i>
-            <div>
-              <span class="badge" id="condition">Connecting</span
-              ><a href="#topology">Open Topology Studio →</a>
-            </div>
+            <span class="badge" id="condition">Connecting</span>
+            <a href="#topology">Open Topology Studio →</a>
           </div>
         </div>
         <div class="overviewgrid">
@@ -205,7 +202,9 @@
             <p id="emptyGraph"></p>
           </div>
           <div class="legend">
-            → Observed PID　 ⇢ Inferred thread　 ◇ Unresolved　
+            <span>→ Observed PID</span>
+            <span>⇢ Inferred thread</span>
+            <span>◇ Unresolved</span>
             <em>⟳ Circular wait</em>
           </div>
         </div>
