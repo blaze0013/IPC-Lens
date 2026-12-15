@@ -194,10 +194,11 @@ function render() {
     st = view?.status;
   document.body.classList.toggle("loading", !st || st.state === "connecting");
   el("target").textContent = s
-    ? "⌁  QNX " + s.system.release + " / " + s.hostname
+    ? "QNX " + s.system.release + " / " + s.hostname
     : "QNX target";
   el("link").textContent = sourceLabel();
-  el("link").className = "badge " + (live() ? "ok" : "");
+  el("link").className =
+    "badge " + (live() ? "ok" : st?.state === "offline" || st?.error ? "bad" : "");
   el("brandVersion").textContent = s?.system.release || "—";
   document.querySelector(".diag h3").dataset.status = live()
     ? "ONLINE"
@@ -211,7 +212,9 @@ function render() {
         .join(" ");
   el("processNav").textContent = s?.processes.length ?? "—";
   el("threadNav").textContent = s ? threadsOf(s).length : "—";
-  el("cycleNav").textContent = s ? persistent(s).length : "—";
+  const cycleCount = s ? persistent(s).length : null;
+  el("cycleNav").textContent = cycleCount ?? "—";
+  el("cycleNav").className = cycleCount ? "alert" : "";
   el("foot").textContent = s
     ? "Snapshot #" +
       s.sequence +
