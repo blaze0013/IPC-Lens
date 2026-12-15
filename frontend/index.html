@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1016" />
+    <title>IPC-Lens · System Overview</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="/static/vendor/cytoscape.min.js"></script>
+    <script defer src="/static/icons.js"></script>
+    <script defer src="/static/graph.js"></script>
+    <script defer src="/static/history.js"></script>
+    <script defer src="/static/workspaces.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <aside id="sidebar">
+      <a class="brand" href="#overview"
+        ><i data-icon="target" aria-hidden="true"></i>
+        <div>
+          <strong>IPC-Lens</strong><b id="brandVersion">—</b
+          ><small>QNX Neutrino Monitor</small>
+        </div></a
+      >
+      <nav>
+        <h3>Workspaces</h3>
+        <a href="#overview" data-page="overview"
+          ><i data-icon="overview" aria-hidden="true"></i
+          ><span>Overview</span></a
+        ><a href="#topology" data-page="topology"
+          ><i data-icon="graph" aria-hidden="true"></i
+          ><span>IPC Topology</span></a
+        ><a href="#deadlocks" data-page="deadlocks"
+          ><i data-icon="cycle" aria-hidden="true"></i
+          ><span>Deadlock Analysis</span><b id="cycleNav">—</b></a
+        >
+        <h3>Inspection</h3>
+        <a href="#processes" data-page="processes"
+          ><i data-icon="layers" aria-hidden="true"></i
+          ><span>Process Explorer</span><b id="processNav">—</b></a
+        ><a href="#threads" data-page="threads"
+          ><i data-icon="threads" aria-hidden="true"></i
+          ><span>Kernel Threads</span><b id="threadNav">—</b></a
+        ><a href="#events" data-page="events"
+          ><i data-icon="activity" aria-hidden="true"></i
+          ><span>Event Monitor</span></a
+        >
+        <h3>System</h3>
+        <a href="#settings" data-page="settings"
+          ><i data-icon="settings" aria-hidden="true"></i
+          ><span>Settings</span></a
+        >
+      </nav>
+      <div class="diag">
+        <h3>
+          <i data-icon="target" aria-hidden="true"></i> Target diagnostics
+        </h3>
+        <div id="diagnostics"></div>
+      </div>
+    </aside>
+    <header>
+      <button class="icon" id="menu" aria-label="Toggle sidebar">
+        <i data-icon="menu" aria-hidden="true"></i>
+      </button>
+      <div class="targetgroup">
+        <strong id="target">QNX target</strong
+        ><span id="link" class="badge">Connecting</span>
+      </div>
+      <div class="topactions">
+        <button id="tour" class="">
+          <i data-icon="compass" aria-hidden="true"></i>Guided tour</button
+        ><button id="demoTop" class="">
+          <i data-icon="play" aria-hidden="true"></i>Native demo</button
+        ><button id="poll" class="">
+          <i data-icon="pause" aria-hidden="true"></i>Live polling</button
+        ><time id="refreshTime">—</time
+        ><a
+          class="icon"
+          href="#events"
+          title="Activity notifications"
+          aria-label="Activity notifications"
+          ><i data-icon="bell" aria-hidden="true"></i></a
+        ><a class="icon" href="#settings" aria-label="Settings"
+          ><i data-icon="settings" aria-hidden="true"></i
+        ></a>
+      </div>
+    </header>
+    <main>
+      <div class="breadcrumb">
+        <span aria-hidden="true">●</span>
+        <strong id="crumb">System telemetry</strong>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <section id="overview" class="page">
+        <div class="pagehead">
+          <div>
+            <h1>System Overview</h1>
+            <p>
+              Real-time synchronous message-passing observability, channel
+              activity, and wait-for cycle analysis across monitored QNX
+              Neutrino processes.
+            </p>
+          </div>
+          <div class="overviewStatus">
+            <i data-icon="shield"></i>
+            <div>
+              <span class="badge" id="condition">Connecting</span
+              ><a href="#topology">Open Topology Studio →</a>
+            </div>
+          </div>
+        </div>
+        <div class="overviewgrid">
+          <div id="metrics" class="metrics"></div>
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="activity" aria-hidden="true"></i>Telemetry trend
+              </h2>
+              <select aria-label="Chart metric" id="series">
+                <option value="duration">Collection time</option>
+                <option value="waits">IPC waits</option>
+              </select>
+            </div>
+            <div id="trend"></div>
+          </article>
+        </div>
+        <div class="conditionbar">
+          <span class="conditionicon"
+            ><i data-icon="shield" aria-hidden="true"></i
+          ></span>
+          <div>
+            <strong id="assessment">Waiting for collection</strong>
+            <p id="scopeInfo"></p>
+          </div>
+          <div class="row">
+            <a class="button" href="#deadlocks"
+              ><i data-icon="arrow" aria-hidden="true"></i>Investigate</a
+            ><button class="primary" data-demo>
+              <i data-icon="play" aria-hidden="true"></i>Run native demo
+            </button>
+          </div>
+        </div>
+        <div class="overviewbottom">
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="activity" aria-hidden="true"></i>Recent IPC
+                activity
+              </h2>
+              <a class="button" href="#events"
+                ><i data-icon="arrow" aria-hidden="true"></i>View all</a
+              >
+            </div>
+            <div id="recent" class="list"></div>
+          </article>
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="bars" aria-hidden="true"></i>Channel activity
+              </h2>
+            </div>
+            <div class="body">
+              <p class="muted">Queued sends, replies and pulses by channel</p>
+              <div id="bars"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="page" id="topology" hidden>
+        <small class="kicker">Interactive graph workspace</small>
+        <div class="pagehead">
+          <div>
+            <h1>IPC Topology Studio</h1>
+            <p>Explore observed waits between QNX processes.</p>
+          </div>
+          <a class="button" href="#overview"
+            ><i data-icon="arrow" aria-hidden="true"></i>Overview</a
+          >
+        </div>
+        <div id="studio" class="panel">
+          <div class="tools">
+            <input
+              id="search"
+              type="search"
+              placeholder="Search process or PID"
+              aria-label="Search graph"
+            /><select id="filter" aria-label="Graph scope">
+              <option value="waits">Wait relationships</option>
+              <option value="all">All processes</option>
+              <option value="active">Running or ready</option>
+              <option value="blocked">IPC-blocked</option>
+              <option value="demo">Demo workers</option>
+              <option value="cycle">Persistent cycles</option></select
+            ><span id="counter"></span
+            ><button id="fit" class="">
+              <i data-icon="fit" aria-hidden="true"></i>Fit</button
+            ><button id="layout" class="">
+              <i data-icon="graph" aria-hidden="true"></i>Arrange</button
+            ><button id="full" aria-label="Fullscreen graph">
+              <i data-icon="expand" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="plot">
+            <div id="graph"></div>
+            <p id="emptyGraph"></p>
+          </div>
+          <div class="legend">
+            → Observed PID　 ⇢ Inferred thread　 ◇ Unresolved　
+            <em>⟳ Circular wait</em>
+          </div>
+        </div>
+        <div id="nodeInspector" class="panel body"></div>
+      </section>
+      <section class="page" id="deadlocks" hidden>
+        <small class="kicker red"
+          >Cycle &amp; resource allocation investigation</small
+        >
+        <div class="pagehead">
+          <div>
+            <h1>Deadlock Analysis</h1>
+            <p>
+              Inspect circular wait chains, synchronous channel blocking, and
+              available resource ownership evidence across QNX processes.
+            </p>
+          </div>
+          <button class="primary" data-demo>Run native demo</button>
+        </div>
+        <div class="columns">
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="graph" aria-hidden="true"></i>Wait-for schematic
+              </h2>
+              <a class="button" href="#topology"
+                ><i data-icon="arrow" aria-hidden="true"></i>Open studio</a
+              >
+            </div>
+            <div id="schematic" class="body"></div>
+          </article>
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="shield" aria-hidden="true"></i>Condition
+                assessment
+              </h2>
+              <span id="cycleCount"></span>
+            </div>
+            <div id="analysis" class="body"></div>
+          </article>
+        </div>
+        <div id="demoBox" class="panel body">
+          <h2>
+            <i data-icon="terminal" aria-hidden="true"></i> Native 3-process
+            workload <span id="demoState" class="badge">Unknown</span>
+          </h2>
+          <p>
+            Start the workers, trigger the circular wait, then reset to observe
+            recovery.
+          </p>
+          <div class="row">
+            <button data-action="start">Start Demo</button
+            ><button data-action="trigger">Trigger Deadlock</button
+            ><button data-action="reset">Reset Demo</button>
+          </div>
+          <p id="demoMsg" role="status"></p>
+        </div>
+      </section>
+      <section class="page" id="processes" hidden>
+        <div class="pagehead">
+          <div>
+            <h1>Process Explorer</h1>
+            <p>
+              Inspect process channels, scheduled threads, and incoming or
+              outgoing IPC waits.
+            </p>
+          </div>
+        </div>
+        <div class="master">
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="layers" aria-hidden="true"></i>Process inventory
+              </h2>
+            </div>
+            <div class="body">
+              <input
+                id="procSearch"
+                type="search"
+                aria-label="Search processes"
+                placeholder="Search name or PID"
+              />
+            </div>
+            <div id="procList" class="scroll"></div>
+          </article>
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="cpu" aria-hidden="true"></i>Process inspector
+              </h2>
+              <button id="locate" class="">
+                <i data-icon="graph" aria-hidden="true"></i>Locate in topology
+              </button>
+            </div>
+            <div id="detail" class="body"></div>
+          </article>
+        </div>
+      </section>
+      <section class="page" id="threads" hidden>
+        <div class="pagehead">
+          <div>
+            <h1>Kernel Threads</h1>
+            <p>
+              Inspect per-thread scheduling state, CPU affinity and wait
+              targets.
+            </p>
+          </div>
+        </div>
+        <article class="panel">
+          <div class="tools">
+            <input
+              id="threadSearch"
+              type="search"
+              placeholder="Search threads or PID"
+              aria-label="Search threads"
+            /><select id="threadState" aria-label="Thread state"></select
+            ><select id="threadProc" aria-label="Filter by process"></select
+            ><select id="sort" aria-label="Sort threads">
+              <option value="pid">PID / TID ↑</option>
+              <option value="priority">Priority ↓</option>
+              <option value="state">State A–Z</option></select
+            ><span id="threadCount"></span>
+          </div>
+          <div class="scroll threadscroll" id="threadTable"></div>
+        </article>
+      </section>
+      <section class="page" id="events" hidden>
+        <div class="pagehead">
+          <div>
+            <h1>Event Monitor</h1>
+            <p>Chronological changes observed between sampled snapshots.</p>
+          </div>
+        </div>
+        <div class="tools">
+          <input
+            id="eventSearch"
+            type="search"
+            aria-label="Search events"
+            placeholder="Search events"
+          /><select id="category" aria-label="Event category"></select
+          ><button id="pauseEvents" class="">
+            <i data-icon="pause" aria-hidden="true"></i>Pause feed</button
+          ><button id="clearEvents" class="">
+            <i data-icon="clear" aria-hidden="true"></i>Clear history</button
+          ><label
+            ><input id="follow" type="checkbox" checked /> Follow newest</label
+          >
+        </div>
+        <div class="columns">
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="activity" aria-hidden="true"></i>Event timeline
+              </h2>
+            </div>
+            <div id="timeline" class="scroll list"></div>
+          </article>
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="inspect" aria-hidden="true"></i>Event inspector
+              </h2>
+            </div>
+            <div class="body" id="eventDetail"></div>
+          </article>
+        </div>
+      </section>
+      <section class="page" id="settings" hidden>
+        <div class="pagehead">
+          <div>
+            <h1>Settings & Configuration</h1>
+            <p>Manage this workspace and inspect target diagnostics.</p>
+          </div>
+        </div>
+        <div class="columns">
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="target" aria-hidden="true"></i>Target information
+              </h2>
+            </div>
+            <div id="targetInfo" class="body"></div>
+          </article>
+          <article class="panel">
+            <div class="panelhead">
+              <h2>
+                <i data-icon="settings" aria-hidden="true"></i>Appearance &
+                motion
+              </h2>
+            </div>
+            <div id="prefs" class="body"></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panelhead">
+            <h2>
+              <i data-icon="terminal" aria-hidden="true"></i>Collection &
+              diagnostics
+            </h2>
+          </div>
+          <div class="body">
+            <div class="tools">
+              <label
+                >View refresh
+                <select id="cadence">
+                  <option value="0">Collector cadence</option>
+                  <option value="5000">5 seconds</option>
+                  <option value="10000">10 seconds</option>
+                </select>
+              </label>
+              <label
+                >History limit
+                <select id="limit">
+                  <option>60</option>
+                  <option>120</option>
+                  <option>300</option>
+                </select></label
+              ><button id="refresh">Refresh snapshot</button
+              ><button id="testLink">Test SSH connection</button
+              ><button id="pauseView">Pause view</button>
+            </div>
+            <p id="testResult" role="status"></p>
+            <details>
+              <summary>Raw diagnostic output</summary>
+              <div id="raw"></div>
+            </details>
+          </div>
+        </article>
+      </section>
+      <footer>
+        <span><i data-icon="terminal" aria-hidden="true"></i> IPC-Lens</span
+        ><span id="foot">Awaiting capture</span>
+      </footer>
+    </main>
+    <button
+      id="quick"
+      class="fab"
+      aria-label="Quick actions"
+      aria-expanded="false"
+    >
+      <i data-icon="bolt" aria-hidden="true"></i>
+    </button>
+    <div id="quickMenu" class="popup" hidden></div>
+    <dialog id="dialog">
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <div class="row">
+        <button id="dismiss">Close</button
+        ><button class="primary" id="confirm">Continue</button>
+      </div>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+  </body>
+</html>

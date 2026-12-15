@@ -1,0 +1,412 @@
+[
+  {
+    "pids_ABC": [
+      146718753,
+      146718754,
+      146718755
+    ],
+    "waits": [
+      {
+        "source": 146718753,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "146718754",
+        "target": 146718754,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 146718754,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "146718755",
+        "target": 146718755,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 146718755,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "146718753",
+        "target": 146718753,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:01:14.397419+00:00"
+  },
+  {
+    "pids_ABC": [
+      147447841,
+      147447842,
+      147447843
+    ],
+    "waits": [
+      {
+        "source": 147447841,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "147447842",
+        "target": 147447842,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 147447842,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "147447843",
+        "target": 147447843,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 147447843,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "147447841",
+        "target": 147447841,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:01:22.798205+00:00"
+  },
+  {
+    "pids_ABC": [
+      148111394,
+      148111395,
+      148111396
+    ],
+    "waits": [
+      {
+        "source": 148111394,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "148111395",
+        "target": 148111395,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 148111395,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "148111396",
+        "target": 148111396,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 148111396,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "148111394",
+        "target": 148111394,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:01:31.658292+00:00"
+  },
+  {
+    "pids_ABC": [
+      148807714,
+      148807715,
+      148807716
+    ],
+    "waits": [
+      {
+        "source": 148807714,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "148807715",
+        "target": 148807715,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 148807715,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "148807716",
+        "target": 148807716,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 148807716,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "148807714",
+        "target": 148807714,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:01:40.671419+00:00"
+  },
+  {
+    "pids_ABC": [
+      149487650,
+      149487652,
+      149487653
+    ],
+    "waits": [
+      {
+        "source": 149487650,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "149487652",
+        "target": 149487652,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 149487652,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "149487653",
+        "target": 149487653,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 149487653,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "149487650",
+        "target": 149487650,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:01:51.104244+00:00"
+  },
+  {
+    "pids_ABC": [
+      150220833,
+      150220835,
+      150220836
+    ],
+    "waits": [
+      {
+        "source": 150220833,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "150220835",
+        "target": 150220835,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 150220835,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "150220836",
+        "target": 150220836,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 150220836,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "150220833",
+        "target": 150220833,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:02:01.019292+00:00"
+  },
+  {
+    "pids_ABC": [
+      150945825,
+      150945826,
+      150945827
+    ],
+    "waits": [
+      {
+        "source": 150945825,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "150945826",
+        "target": 150945826,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 150945826,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "150945827",
+        "target": 150945827,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 150945827,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "150945825",
+        "target": 150945825,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:02:11.351093+00:00"
+  },
+  {
+    "pids_ABC": [
+      151674913,
+      151674914,
+      151674915
+    ],
+    "waits": [
+      {
+        "source": 151674913,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "151674914",
+        "target": 151674914,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 151674914,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "151674915",
+        "target": 151674915,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 151674915,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "151674913",
+        "target": 151674913,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:02:21.407263+00:00"
+  },
+  {
+    "pids_ABC": [
+      152379426,
+      152379427,
+      152379429
+    ],
+    "waits": [
+      {
+        "source": 152379426,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "152379427",
+        "target": 152379427,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 152379427,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "152379429",
+        "target": 152379429,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 152379429,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "152379426",
+        "target": 152379426,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:02:31.200611+00:00"
+  },
+  {
+    "pids_ABC": [
+      153092131,
+      153092132,
+      153092133
+    ],
+    "waits": [
+      {
+        "source": 153092131,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "153092132",
+        "target": 153092132,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 153092132,
+        "tid": 1,
+        "state": "REPLY",
+        "blocked": "153092133",
+        "target": 153092133,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      },
+      {
+        "source": 153092133,
+        "tid": 1,
+        "state": "SEND",
+        "blocked": "153092131",
+        "target": 153092131,
+        "inferred_tid": 1,
+        "evidence": "observed PID",
+        "in_cycle": true
+      }
+    ],
+    "samples": 2,
+    "recovered": "2026-12-13T18:02:39.762135+00:00"
+  }
+]

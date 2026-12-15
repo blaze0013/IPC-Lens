@@ -1,0 +1,12 @@
+{
+  "started": "2026-12-13T17:54:34.446387+00:00",
+  "finished": "2026-12-13T17:54:36.065661+00:00",
+  "sequence": 4,
+  "duration_ms": 1625,
+  "commands": {
+    "info": "LC_ALL=C sudo -n pidin info",
+    "threads": "LC_ALL=C sudo -n pidin -F '%a %b %28n %h %p %J %B'",
+    "channels": "LC_ALL=C sudo -n pidin channels",
+    "hostname": "uname -n"
+  }
+}
